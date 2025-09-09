@@ -1,0 +1,20 @@
+FRONT END - 20/08/25
+
+HTML -> Linguagem de marcação de hipertexto (Hipertext markap language)
+
+
+Linguagem de marcação -> Exibe os dados
+L. Programação -> Ela processa dados
+
+Use state
+use effect
+
+Front End <-> API <-> Banco de dados -> NoSql e Sql
+
+O que significa API?
+API significa Application Programming Interface (Interface do Programação de Aplicação). No contesta de APIs, a palavra Aplicação refere-se a qualquer software com uma função distinta. A interface pode ser pensada como um contrato de serviço entre duas aplicações. Esse contrato define como as duas se comunicam usando solicitações e respostas. A documentação de suas respectivas APls contem informações sobre como os desenvolvedores devem estruturar essas solicitações e respostas.
+
+
+                         
+
+

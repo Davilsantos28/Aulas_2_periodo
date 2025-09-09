@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="Pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atividades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="atividade1">
+
+
+        
+    </div>
+
+    
+
+
+
+
+
+
+
+
+
+
+    <div class="atividade5">
+    <h2>Cardápio BurgeRei</h2>
+
+    <ul>
+        <h3>Escolha seu pão (Escolha apenas 1):</h3>
+        <li><input type="radio" name="pao" id="">3 Queijos</li>
+        <li><input type="radio" name="pao" id="">9 grãos</li>
+        <li><input type="radio" name="pao" id="">Italiano Branco</li>
+    </ul>
+
+    <ul>
+        <h3>Escolha sua carne (Escolha apenas 1):</h3>
+        <li><input type="radio" name="carne" id="">Frango</li>
+        <li><input type="radio" name="carne" id="">Frango defumado</li>
+        <li><input type="radio" name="carne" id="">Steak Churrasco</li>
+        <li><input type="radio" name="carne" id="">Presunto</li>
+        <li><input type="radio" name="carne" id="">Carne suprema</li>
+        <li><input type="radio" name="carne" id="">Vegetariano</li>
+        
+    </ul>
+
+    <ul>
+        <h3>Qual vegetais vc deseja (Escolha até 4): </h3>
+        <li><input type="checkbox" name="vegetais" id="">Azeitonas</li>
+        <li><input type="checkbox" name="vegetais" id="">Picles</li>
+        <li><input type="checkbox" name="vegetais" id="">Tomate</li>
+        <li><input type="checkbox" name="vegetais" id="">Alface</li>
+        <li><input type="checkbox" name="vegetais" id="">Cebola Roxa</li>
+        <li><input type="checkbox" name="vegetais" id="">Cenoura Ralada</li>
+    </ul>
+
+    <ul>
+        <h3>Adicionais:</h3>
+        <li><input type="checkbox" name="adicionais" id="">Cheddar cremoso</li>
+        <li><input type="checkbox" name="adicionais" id="">Bacon</li>
+        <li><input type="checkbox" name="adicionais" id="">Salame</li>
+        <li><input type="checkbox" name="adicionais" id="">Presunto</li>
+        <li><input type="checkbox" name="adicionais" id="">Dobro de Queijo</li>
+    </ul>
+
+    </div>
+
+    <div class="atividade4">
+  <h2>Feedback BurgeRei</h2>
+  <form action="/caminho-para-processar-o-feedback" method="post">
+    <label for="feedback_cliente">Deixe seu feedback:</label>
+    <br/>
+    <textarea id="feedback_cliente" name="feedback" cols="30" rows="10"></textarea>
+    <br />
+    <input type="reset" value="Limpar" />
+    <input type="submit" value="Enviar Feedback" />
+  </form>
+</div>
+
+    <script>
+        // Função para limitar checkboxes
+        function limitarSelecao(groupName, limit) {
+            const checkboxes = document.querySelectorAll(`input[name="${groupName}"]`);
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', () => {
+                    const checkedCount = document.querySelectorAll(`input[name="${groupName}"]:checked`).length;
+
+                    if (checkedCount >= limit) {
+                        checkboxes.forEach(cb => {
+                            if (!cb.checked) {
+                                cb.disabled = true;
+                            }
+                        });
+                    } else {
+                        checkboxes.forEach(cb => {
+                            cb.disabled = false;
+                        });
+                    }
+                });
+            });
+        }
+
+        // Aplica a função para cada grupo
+        limitarSelecao('vegetais', 4);
+        limitarSelecao('adicionais', 2);
+    </script>
+</body>
+</html>
