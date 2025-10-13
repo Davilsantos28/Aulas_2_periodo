@@ -1,0 +1,81 @@
+CREATE TABLE Professor (
+  id_professor int not NULL PRIMARY key,
+  nome varchar (50));
+  
+  CREATE TABLE Disciplina (
+  id_disciplina INT NOT NULL PRIMARY KEY,
+  nome VARCHAR(50),
+  id_professor INT,
+  FOREIGN KEY (id_professor) REFERENCES Professor (id_professor)
+);
+
+
+CREATE TABLE Aluno (
+  id_aluno INT NOT NULL PRIMARY KEY,
+  nome VARCHAR(50),
+  ano_ingresso INT
+);
+
+
+INSERT INTO Professor (id_professor, nome) VALUES
+(1, 'P.Igor'),
+(2, 'P.Renata'),
+(3, 'P.Italo');
+
+INSERT INTO Disciplina (id_disciplina, nome, id_professor) VALUES
+(1, 'Banco de Dados', 1),
+(2, 'Matematica', 2),
+(3, 'POO', 1),
+(4, 'Front-end', 3);
+
+
+SELECT
+    D.nome AS nome_disciplina,
+    P.nome AS nome_professor
+FROM
+    Disciplina AS D
+JOIN
+    Professor AS P
+ON
+    D.id_professor = P.id_professor;
+
+INSERT INTO Aluno (id_aluno, nome, ano_ingresso) VALUES
+(1, 'DaviL', 2020),
+(2, 'Clara', 2020),
+(3, 'Willi', 2022),
+(4, 'Ana Silva', 2022);
+
+SELECT nome, ano_ingresso
+FROM Aluno
+WHERE ano_ingresso = 2022;
+
+CREATE TABLE MatriculaAD (
+  id_aluno INT,
+  id_disciplina INT,
+  FOREIGN KEY (id_aluno) REFERENCES Aluno (id_aluno),
+  FOREIGN KEY (id_disciplina) REFERENCES Disciplina (id_disciplina),
+  PRIMARY KEY (id_aluno, id_disciplina)
+);
+
+INSERT INTO MatriculaAD (id_aluno,id_disciplina) VALUES
+(1,4),
+(2,4),
+(3,3),
+(4,1),
+(4,3);
+
+SELECT D.nome AS nome_disciplina
+FROM Aluno AS A
+JOIN MatriculaAD AS M ON A.id_aluno = M.id_aluno
+JOIN Disciplina AS D ON M.id_disciplina = D.id_disciplina
+WHERE A.nome = 'Ana Silva';
+
+SELECT
+    A.nome,
+    COUNT(M.id_disciplina) AS total_disciplinas
+FROM
+    Aluno AS A
+JOIN
+    MatriculaAD M ON A.id_aluno = M.id_aluno
+GROUP BY
+    A.nome;

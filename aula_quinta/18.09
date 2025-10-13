@@ -1,0 +1,21 @@
+CREATE TABLE /*Cria objeto no banco*/aluno(
+id_aluno integer PRIMARY KEY,
+nome varchar(100) not NULL,
+idade integer  
+);
+
+ALTER /*Modifica estruturas ja existentes*/TABLE aluno add COLUMN email varchar(100);
+
+DROP /*Remover objetos do banco*/TABLE aluno;
+
+truncate /*Remove todos os registros de uma tabela*/TABLE aluno;
+
+ALTER TABLE estudante rename /*Renomeia um objeto*/ to aluno;
+
+INSERT /*Inserir*/ into aluno (id_aluno, nome, idade) VALUES (1, 'Maria', 20);
+INSERT /*Inserir*/ into aluno (id_aluno, nome, idade) VALUES (2, 'João',23);
+INSERT /*Inserir*/ into aluno (id_aluno, nome, idade) VALUES (3, 'Arnaldo', 21);
+
+UPDATE /*Atualiza dados existentes*/aluno set idade = 18 WHERE id_aluno in (1,3);
+
+SELECT * FROM aluno WHERE id_aluno IN (1,3)
